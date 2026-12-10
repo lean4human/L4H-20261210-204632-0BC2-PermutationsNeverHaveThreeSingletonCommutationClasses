@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204632-0BC2-PermutationsNeverHaveThreeSingletonCommutationClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$ and every permutation $\\sigma\\in S_{n+1}$, let $R_{\\bullet}(\\sigma)$ be the set of reduced words for $\\sigma$ whose commutation classes each consist of just that word. Prove that\n\n$$|R_{\\bullet}(\\sigma)|\\in\\{0,1,2,4\\}.$$",
+          "title": "Mamede–Santos–Soares conjecture on singleton commutation classes of permutations",
+          "value": "The conjecture sharpens the uniform upper bound of four by excluding exactly three singleton commutation classes for any permutation."
+        },
+        "zh": {
+          "statement": "对任意整数 $n\\ge 1$ 和任意排列 $\\sigma\\in S_{n+1}$，记 $R_{\\bullet}(\\sigma)$ 为 $\\sigma$ 的所有各自构成一个单元素交换类的既约词的集合。证明\n\n$$|R_{\\bullet}(\\sigma)|\\in\\{0,1,2,4\\}.$$",
+          "title": "Mamede–Santos–Soares 关于排列的单元素交换类的猜想",
+          "value": "猜想在统一上界为四的基础上进一步排除恰有三个单元素交换类的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ricardo Mamede",
+          "José Luis Santos",
+          "Diogo Soares"
+        ],
+        "locator": "arXiv:2601.09395v1, Section 5, Conjecture 5.1, p. 17.",
+        "path": "README.md",
+        "prior_credit": "Mamede, Santos, and Soares established the count restriction for involutions in their 2024 paper and the upper bound of four for all permutations in Theorem 3.9 of their 2026 preprint. Trureturing proved Conjecture 5.1 for all permutations.",
+        "revision": "a8b4cdec56252b4af5a9cbe4a505125689a6f151",
+        "sha256": "59640ac2daefe7182893622c851ebd247b795ac0b6e320a3a4b7973e7c14df09"
+      },
+      "state": "preparing",
+      "target_digest": "ba9a88b009af9241a7faaab01ce90f6792c9e405c3b7f1283512b8c9781eb33e"
+    }
+  }
 }
