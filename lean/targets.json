@@ -24,6 +24,30 @@
           "value": "猜想在统一上界为四的基础上进一步排除恰有三个单元素交换类的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity has the single empty reduced word. For n = 1 the nonidentity also has a unique reduced word. The paper’s rank-one table differs from the definitions, and the definition-based count satisfies the conjecture.",
+        "correspondence": {
+          "conclusion": "The finite cardinality of the subtype of singleton commutation classes belongs to the four-element set {0, 1, 2, 4}.",
+          "correspondence": "The map taking a reduced word to its class restricts to a bijection between the singleton words in the paper and the quotient fibres with exactly one representative in Lean.",
+          "definitions": "One-based adjacent transpositions correspond to zero-based Lean swaps. Shortest valid generator lists are quotiented by swaps of neighboring letters at index distance greater than one. The fibres of size one give the counted classes.",
+          "hypotheses": "The positive integer rank and membership in the full symmetric group are the only restrictions on the quantified rank and permutation.",
+          "reviewer": "site-review-ib0lgj_BDXuz5BRs7riWi2A2SSeaZuP9B3H-PTPIMV8",
+          "scope": "The frozen proposition covers every positive rank and every permutation of that rank. Trureturing proves the same count for all natural-number ranks, which includes the whole frozen range.",
+          "source_statement": "Conjecture 5.1 in arXiv:2601.09395v1, Section 5, page 17 uses the positive ranks and the reduced-word definitions from Sections 1 and 2."
+        },
+        "dependencies": "Target imports Mathlib for finite permutations, products and cardinality. The fixed Trureturing import appears in Solution.lean and supplies the complete positive proof.",
+        "domains": "The source uses positive integer n, permutations on n + 1 points, and generator indices in [1,n]. Lean uses the same domains via Nat with 1 ≤ n, Fin (n + 1), and validWord.",
+        "evidence": {
+          "audit_sha256": "2b674fb9aad9fc4c1a400e121c843245ba7a620196ca6e6ed78a03acc1446aa0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8fdd348f710bf01eab30cc5c7822d20c1b9735c7f8784f4a10f6ad65c335d7bb"
+        },
+        "nonvacuity": "The identity is available in every positive rank. The nonidentity adjacent transposition in rank one supplies a further instance of the quantified proposition.",
+        "preparer": "site-publication-a8b4cdec56252b4af5a9cbe4a505125689a6f151",
+        "reviewer": "site-review-ib0lgj_BDXuz5BRs7riWi2A2SSeaZuP9B3H-PTPIMV8",
+        "source_sha256": "59640ac2daefe7182893622c851ebd247b795ac0b6e320a3a4b7973e7c14df09",
+        "target_digest": "ba9a88b009af9241a7faaab01ce90f6792c9e405c3b7f1283512b8c9781eb33e"
+      },
       "source": {
         "authors": [
           "Ricardo Mamede",
@@ -36,7 +60,7 @@
         "revision": "a8b4cdec56252b4af5a9cbe4a505125689a6f151",
         "sha256": "59640ac2daefe7182893622c851ebd247b795ac0b6e320a3a4b7973e7c14df09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba9a88b009af9241a7faaab01ce90f6792c9e405c3b7f1283512b8c9781eb33e"
     }
   }
