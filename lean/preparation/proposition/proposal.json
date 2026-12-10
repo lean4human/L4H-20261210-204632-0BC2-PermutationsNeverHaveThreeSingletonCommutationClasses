@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$ and every permutation $\\sigma\\in S_{n+1}$",
+      "id": "positive-rank-and-permutation",
+      "lean_fragment": "∀ (n : Nat), 1 ≤ n →\n    ∀ (σ : Equiv.Perm (Fin (n + 1))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the adjacent transpositions $s_i=(i,i+1)$ for $1\\le i\\le n$ on $\\{1,\\ldots,n+1\\}$, with permutation composition read from right to left.",
+      "id": "adjacent-generators-and-product",
+      "lean_fragment": "let adjacentSwap (k : Nat) : Equiv.Perm (Fin (n + 1)) :=\n        Equiv.swap (Fin.ofNat (n + 1) (k - 1)) (Fin.ofNat (n + 1) k)\n      let wordProduct (w : List Nat) : Equiv.Perm (Fin (n + 1)) :=\n        (w.map adjacentSwap).prod\n      let validWord (w : List Nat) : Prop :=\n        ∀ k ∈ w, 1 ≤ k ∧ k ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A reduced word for $\\sigma$ is a shortest word in these generators whose product is $\\sigma$.",
+      "id": "reduced-words",
+      "lean_fragment": "let reducedWord (w : List Nat) : Prop :=\n        validWord w ∧\n          ∀ (v : List Nat), validWord v → wordProduct v = wordProduct w →\n            w.length ≤ v.length\n      let ReducedWords : Type :=\n        {w : List Nat // reducedWord w ∧ wordProduct w = σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two reduced words are in the same commutation class if a finite sequence of swaps of consecutive letters $s_i,s_j$ with $|i-j|>1$ transforms one into the other.",
+      "id": "commutation-classes",
+      "lean_fragment": "let commutationStep (u v : ReducedWords) : Prop :=\n        ∃ (p q : List Nat) (i j : Nat),\n          u.val = p ++ i :: j :: q ∧ v.val = p ++ j :: i :: q ∧\n            (i + 1 < j ∨ j + 1 < i)\n      let CommutationClasses : Type := Quot commutationStep",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty word is the unique reduced word for the identity permutation.",
+      "id": "empty-identity-word",
+      "lean_fragment": "let wordProduct (w : List Nat) : Equiv.Perm (Fin (n + 1)) :=\n        (w.map adjacentSwap).prod\n      let validWord (w : List Nat) : Prop :=\n        ∀ k ∈ w, 1 ≤ k ∧ k ≤ n\n      let reducedWord (w : List Nat) : Prop :=\n        validWord w ∧\n          ∀ (v : List Nat), validWord v → wordProduct v = wordProduct w →\n            w.length ≤ v.length\n      let ReducedWords : Type :=\n        {w : List Nat // reducedWord w ∧ wordProduct w = σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $R_{\\bullet}(\\sigma)$ be the set of reduced words for $\\sigma$ whose commutation classes each consist of just that word. Prove that\n\n$$|R_{\\bullet}(\\sigma)|\\in\\{0,1,2,4\\}.$$",
+      "id": "singleton-cardinality",
+      "lean_fragment": "let SingletonClasses : Type :=\n        {c : CommutationClasses //\n          Nat.card {w : ReducedWords // Quot.mk commutationStep w = c} = 1}\n      Nat.card SingletonClasses ∈ ({0, 1, 2, 4} : Finset Nat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8b4cdec56252b4af5a9cbe4a505125689a6f151",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target forms the commutation quotient of shortest words, selects the classes with one representative, and imposes the exact count set for every permutation at positive rank.",
+      "credit": "Ricardo Mamede, José Luis Santos and Diogo Soares proposed Conjecture 5.1 in arXiv:2601.09395v1, Section 5, page 17. They established the involution case in 2024 and the general upper bound in Theorem 3.9. Trureturing proved the full conjecture.",
+      "motivation": "The paper bounds the number of singleton commutation classes by four. Its computational results motivate asking whether exactly three can occur at any positive rank.",
+      "statement": "For every integer $n\\ge 1$ and every permutation $\\sigma\\in S_{n+1}$, let $R_{\\bullet}(\\sigma)$ be the set of reduced words for $\\sigma$ whose commutation classes each consist of just that word. Prove that\n\n$$|R_{\\bullet}(\\sigma)|\\in\\{0,1,2,4\\}.$$",
+      "title": "Mamede–Santos–Soares conjecture on singleton commutation classes of permutations"
+    },
+    "zh": {
+      "contribution": "Lean 对既约词按相邻字母的交换关系取商，选出只有一个代表词的类，并对每个正秩的任意排列给出精确的计数范围。",
+      "credit": "Ricardo Mamede、José Luis Santos 和 Diogo Soares 在 arXiv:2601.09395v1 第 5 节第 17 页提出猜想 5.1。他们在 2024 年处理了对合排列，并在本预印本的定理 3.9 证明一般上界。Trureturing 给出完整的形式化证明。",
+      "motivation": "原论文证明单元素交换类的数目至多为四。作者据有限计算提出猜想，询问任意正秩的排列能否恰有三个这样的交换类。",
+      "statement": "对任意整数 $n\\ge 1$ 和任意排列 $\\sigma\\in S_{n+1}$，记 $R_{\\bullet}(\\sigma)$ 为 $\\sigma$ 的所有各自构成一个单元素交换类的既约词的集合。证明\n\n$$|R_{\\bullet}(\\sigma)|\\in\\{0,1,2,4\\}.$$",
+      "title": "Mamede–Santos–Soares 关于排列的单元素交换类的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204632-0BC2-PermutationsNeverHaveThreeSingletonCommutationClasses",
+  "review_scope": {
+    "boundary_cases": "The identity has the single empty reduced word. For n = 1 the nonidentity also has a unique reduced word. The paper’s rank-one table differs from the definitions, and the definition-based count satisfies the conjecture.",
+    "correspondence": {
+      "conclusion": "The finite cardinality of the subtype of singleton commutation classes belongs to the four-element set {0, 1, 2, 4}.",
+      "correspondence": "The map taking a reduced word to its class restricts to a bijection between the singleton words in the paper and the quotient fibres with exactly one representative in Lean.",
+      "definitions": "One-based adjacent transpositions correspond to zero-based Lean swaps. Shortest valid generator lists are quotiented by swaps of neighboring letters at index distance greater than one. The fibres of size one give the counted classes.",
+      "hypotheses": "The positive integer rank and membership in the full symmetric group are the only restrictions on the quantified rank and permutation.",
+      "reviewer": "site-review-ib0lgj_BDXuz5BRs7riWi2A2SSeaZuP9B3H-PTPIMV8",
+      "scope": "The frozen proposition covers every positive rank and every permutation of that rank. Trureturing proves the same count for all natural-number ranks, which includes the whole frozen range.",
+      "source_statement": "Conjecture 5.1 in arXiv:2601.09395v1, Section 5, page 17 uses the positive ranks and the reduced-word definitions from Sections 1 and 2."
+    },
+    "dependencies": "Target imports Mathlib for finite permutations, products and cardinality. The fixed Trureturing import appears in Solution.lean and supplies the complete positive proof.",
+    "domains": "The source uses positive integer n, permutations on n + 1 points, and generator indices in [1,n]. Lean uses the same domains via Nat with 1 ≤ n, Fin (n + 1), and validWord.",
+    "nonvacuity": "The identity is available in every positive rank. The nonidentity adjacent transposition in rank one supplies a further instance of the quantified proposition.",
+    "preparer": "site-publication-a8b4cdec56252b4af5a9cbe4a505125689a6f151",
+    "reviewer": "site-review-ib0lgj_BDXuz5BRs7riWi2A2SSeaZuP9B3H-PTPIMV8",
+    "source_sha256": "59640ac2daefe7182893622c851ebd247b795ac0b6e320a3a4b7973e7c14df09",
+    "target_digest": "ba9a88b009af9241a7faaab01ce90f6792c9e405c3b7f1283512b8c9781eb33e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ricardo Mamede",
+      "José Luis Santos",
+      "Diogo Soares"
+    ],
+    "locator": "arXiv:2601.09395v1, Section 5, Conjecture 5.1, p. 17.",
+    "path": "README.md",
+    "prior_credit": "Mamede, Santos, and Soares established the count restriction for involutions in their 2024 paper and the upper bound of four for all permutations in Theorem 3.9 of their 2026 preprint. Trureturing proved Conjecture 5.1 for all permutations.",
+    "revision": "a8b4cdec56252b4af5a9cbe4a505125689a6f151",
+    "sha256": "59640ac2daefe7182893622c851ebd247b795ac0b6e320a3a4b7973e7c14df09"
+  },
+  "source_digest": "59640ac2daefe7182893622c851ebd247b795ac0b6e320a3a4b7973e7c14df09",
+  "sources": {
+    "README.md": {
+      "sha256": "59640ac2daefe7182893622c851ebd247b795ac0b6e320a3a4b7973e7c14df09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat), 1 ≤ n →\n    ∀ (σ : Equiv.Perm (Fin (n + 1))),\n      let adjacentSwap (k : Nat) : Equiv.Perm (Fin (n + 1)) :=\n        Equiv.swap (Fin.ofNat (n + 1) (k - 1)) (Fin.ofNat (n + 1) k)\n      let wordProduct (w : List Nat) : Equiv.Perm (Fin (n + 1)) :=\n        (w.map adjacentSwap).prod\n      let validWord (w : List Nat) : Prop :=\n        ∀ k ∈ w, 1 ≤ k ∧ k ≤ n\n      let reducedWord (w : List Nat) : Prop :=\n        validWord w ∧\n          ∀ (v : List Nat), validWord v → wordProduct v = wordProduct w →\n            w.length ≤ v.length\n      let ReducedWords : Type :=\n        {w : List Nat // reducedWord w ∧ wordProduct w = σ}\n      let commutationStep (u v : ReducedWords) : Prop :=\n        ∃ (p q : List Nat) (i j : Nat),\n          u.val = p ++ i :: j :: q ∧ v.val = p ++ j :: i :: q ∧\n            (i + 1 < j ∨ j + 1 < i)\n      let CommutationClasses : Type := Quot commutationStep\n      let SingletonClasses : Type :=\n        {c : CommutationClasses //\n          Nat.card {w : ReducedWords // Quot.mk commutationStep w = c} = 1}\n      Nat.card SingletonClasses ∈ ({0, 1, 2, 4} : Finset Nat)\n",
+    "state": "preparing",
+    "target_digest": "ba9a88b009af9241a7faaab01ce90f6792c9e405c3b7f1283512b8c9781eb33e"
+  },
+  "target_id": "proposition"
+}
